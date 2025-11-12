@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #4b6cb7, #182848);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 400px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: url('https://cdn-icons-png.flaticon.com/512/149/149071.png') no-repeat center;
+            background-size: cover;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #f1f1f1;
+        }
+
+        p {
+            color: #dcdcdc;
+            margin: 8px 0;
+        }
+
+        .btn {
+            margin-top: 15px;
+            display: inline-block;
+            background: linear-gradient(90deg, #00b09b, #96c93d);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #96c93d, #00b09b);
+            transform: scale(1.05);
+        }
+
+        .logout-btn {
+            margin-top: 15px;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(90deg, #ff4b2b, #ff416c);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #b5b5b5;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="avatar"></div>
+        <h2>Welcome, {{ current_user.email }}</h2>
+        <p>Today is: <strong>{{ current_time }}</strong></p>
+        <p>You are successfully logged in.</p>
+
+        <!-- Contact Button -->
+        <a href="{{ url_for('contact') }}" class="btn">Contact Details</a>
+
+        <!-- ✅ Fixed Logout Form with proper CSRF token -->
+        <form action="{{ url_for('logout') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn logout-btn">Logout</button>
+        </form>
+
+        <div class="footer">
+            <p>Secure Flask App &copy; {{ year }}</p>
+        </div>
+    </div>
+</body>
+</html>
